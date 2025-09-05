@@ -1,0 +1,260 @@
+%% ===================================================================================
+%% LaTeX Template for Academic Articles
+%% Version: 2.0
+%%
+%% This template provides a clean, modern structure for academic articles
+%% with proper formatting, citations, and professional appearance.
+%% ===================================================================================
+
+\documentclass[12pt, a4paper]{article}
+
+%% ===================================================================================
+%% PACKAGE IMPORTS
+%% ===================================================================================
+
+% -----------------------------------------------------------------------------------
+% -- Font, Encoding, and Language
+% -----------------------------------------------------------------------------------
+\usepackage[T1]{fontenc}          % Use 8-bit T1 fonts
+\usepackage[utf8]{inputenc}       % Allow utf-8 input
+\usepackage[english,brazil]{babel} % Last language is the main one
+
+% -----------------------------------------------------------------------------------
+% -- Layout and Spacing
+% -----------------------------------------------------------------------------------
+\usepackage[
+    left=3cm,
+    right=2cm,
+    top=3cm,
+    bottom=2cm
+]{geometry}                       % Set page margins
+\usepackage{setspace}             % For line spacing control
+\usepackage{fancyhdr}             % For headers and footers
+\usepackage{titling}              % For better title control
+
+% -----------------------------------------------------------------------------------
+% -- Page Numbering Configuration
+% -----------------------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}                        % Clear all header and footer fields
+\fancyhead[R]{\thepage}           % Page number on the top right
+\renewcommand{\headrulewidth}{0pt} % Remove header line
+\setlength{\headheight}{14.5pt}   % Fix fancyhdr warning
+
+% Redefine plain page style to match fancy (fixes first page numbering)
+\fancypagestyle{plain}{%
+    \fancyhf{}
+    \fancyhead[R]{\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+}
+
+% Reduce space before title
+\setlength{\droptitle}{-60pt}
+
+% -----------------------------------------------------------------------------------
+% -- Author Block and Affiliations
+% -----------------------------------------------------------------------------------
+\usepackage{authblk}              % To handle multiple authors and affiliations
+
+% -----------------------------------------------------------------------------------
+% -- Graphics, Tables, and Code Listings
+% -----------------------------------------------------------------------------------
+\usepackage{graphicx}             % For including images
+\usepackage{booktabs}             % For professional-quality tables
+\usepackage{xcolor}               % For defining and using colors
+\usepackage{listings}             % For code listings
+
+% -----------------------------------------------------------------------------------
+% -- Mathematics and Bibliography
+% -----------------------------------------------------------------------------------
+\usepackage{amsmath}              % For advanced math typesetting
+\usepackage[round,authoryear]{natbib} % Citation management
+
+% -----------------------------------------------------------------------------------
+% -- Hyperlinks, Appendices, and Section Titles
+% -----------------------------------------------------------------------------------
+\usepackage{hyperref}             % For clickable links and PDF metadata
+\usepackage[page]{appendix}       % For proper appendix handling (removed 'toc' option)
+\usepackage{titlesec}             % For customizing section titles
+%% ===================================================================================
+%% CUSTOM COMMANDS AND CONFIGURATIONS
+%% ===================================================================================
+
+% -----------------------------------------------------------------------------------
+% -- PDF Hyperlinks and Metadata
+% -----------------------------------------------------------------------------------
+\hypersetup{
+    pdftitle={Your Article Title},
+    pdfauthor={Your Name},
+    colorlinks=true,
+    linkcolor=blue!50!black,
+    citecolor=green!50!black,
+    urlcolor=blue!80!black,
+    bookmarksopen=true,
+    bookmarksnumbered=true
+}
+% -----------------------------------------------------------------------------------
+% -- Section Title Formatting
+% -----------------------------------------------------------------------------------
+% Customize ALL section titles to be consistent and prevent awkward spacing.
+\titleformat{\section}[block]
+    {\normalfont\large\bfseries\raggedright} % Added \raggedright
+    {\thesection}                            % The section number (e.g., "A")
+    {1em}                                   % Space between number and title
+    {}
+
+% Also format starred sections (like \section*{Apêndices}) to match.
+\titleformat{name=\section,numberless}[block]
+    {\normalfont\large\bfseries\raggedright} % Added \raggedright
+    {}
+    {0em}
+    {}
+% -- Code Listing Style
+% -----------------------------------------------------------------------------------
+\lstset{
+    numbers=left,
+    numberstyle=\small\color{gray},
+    frame=leftline,
+    breaklines=true,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    commentstyle=\color{green!40!black},
+    stringstyle=\color{purple},
+    showstringspaces=false,
+    tabsize=2,
+    captionpos=b
+}
+
+%% ===================================================================================
+%% ARTICLE METADATA
+%% ===================================================================================
+% [TODO: Fill in your article's information here]
+
+\title{A Clean and Modern Template for Academic Articles in LaTeX}
+\author[1]{Author One}
+% \author[2]{Author Two}
+\affil[1]{Department of Computer Science, Federal University of Somewhere}
+% \affil[2]{Department of Electrical Engineering, Federal University of Somewhere}
+\date{\today} % Or specify a date, e.g., \date{July 24, 2025}
+
+%% ===================================================================================
+%% DOCUMENT START
+%% ===================================================================================
+\begin{document}
+
+\maketitle % Generates the title and author block
+
+% -----------------------------------------------------------------------------------
+% -- ABSTRACTS AND KEYWORDS
+% -----------------------------------------------------------------------------------
+\begin{abstract}
+    \noindent This is the primary abstract of your article. It should concisely summarize the work's objective, methodology, key findings, and main conclusions. A good abstract is a stand-alone summary of your paper, typically between 150-250 words.
+
+    \vspace{\baselineskip} % Adds a small vertical space
+    \noindent\textbf{Palavras-chave:} Artigo Acadêmico; LaTeX; Modelo; Produtividade.
+\end{abstract}
+
+% --- Optional: Abstract in a second language ---
+\begin{otherlanguage}{english}
+\begin{abstract}
+    \noindent This is the abstract in a secondary language (English). It should be a faithful translation of the primary abstract.
+
+    \vspace{\baselineskip}
+    \noindent\textbf{Keywords:} Academic Article; LaTeX; Template; Productivity.
+\end{abstract}
+\end{otherlanguage}
+
+% -----------------------------------------------------------------------------------
+% -- TABLE OF CONTENTS (Optional)
+% -----------------------------------------------------------------------------------
+% \tableofcontents % Uncomment this if you need a table of contents (for longer articles)
+% \onehalfspacing % Example of changing line spacing after the abstracts/TOC
+
+% -----------------------------------------------------------------------------------
+% -- MAIN BODY OF THE ARTICLE
+% -----------------------------------------------------------------------------------
+\section{Introdução}
+This is the introduction. You should present the context of your work, state the problem you are addressing, and outline the objectives and structure of the paper. Use the citation commands to cite your references, for example, a study by \citet{knuth1984}.
+
+\section{Metodologia}
+Describe the methods, materials, and procedures used in your research. This section should be detailed enough for another researcher to replicate your work.
+
+\subsection{Coleta de Dados}
+Explain how the data was collected.
+
+\subsection{Análise}
+Explain the techniques used to analyze the data.
+
+\section{Resultados e Discussão}
+Present your findings clearly. Use figures and tables where appropriate (see Table~\ref{tab:example}). Discuss the significance of your results and compare them to existing literature, like the work of \citet{lamport1994}.
+
+\begin{table}[h!]
+    \centering
+    \caption{An example table using the booktabs package.}
+    \label{tab:example}
+    \begin{tabular}{lrr}
+        \toprule
+        \textbf{Item} & \textbf{Value 1} & \textbf{Value 2} \\
+        \midrule
+        Data Point A & 10.5 & 102.3 \\
+        Data Point B & 8.2  & 95.8  \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{Conclusão}
+Summarize your main findings and their implications. You can also mention the limitations of your study and suggest directions for future research.
+
+% -----------------------------------------------------------------------------------
+% -- POST-TEXTUAL ELEMENTS
+% -----------------------------------------------------------------------------------
+
+% --- Bibliography ---
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+% The \appendix command switches from numbered sections (1, 2, 3) to lettered
+% sections (A, B, C) for all subsequent \section commands. It only needs to be
+% called once.
+\appendix
+\cleardoublepage
+
+% -----------------------------------------------------------------
+% -- Block 1: APÊNDICES (Optional)
+% -- If you have no appendices, DELETE this entire block.
+% -----------------------------------------------------------------
+\phantomsection
+\section*{Apêndices}
+\addcontentsline{toc}{section}{Apêndices} % Adds a non-clickable title to the TOC
+
+\section{Supplementary Data}
+\label{app:data}
+This is the first appendix. It will be labeled "Apêndice A".
+
+\section{Source Code Listing}
+\label{app:code}
+This is the second appendix, labeled "Apêndice B".
+
+% -----------------------------------------------------------------
+% -- Block 2: ANEXOS (ATTACHMENTS) (Optional)
+% -- If you have no attachments, DELETE this entire block.
+% -----------------------------------------------------------------
+% \cleardoublepage % Optional: start attachments on a new page for a clean break.
+\phantomsection
+
+% Change the name from "Apêndice" to "Anexo" for the sections that follow.
+\renewcommand{\appendixname}{Anexo}
+
+\section*{Anexos}
+\addcontentsline{toc}{section}{Anexos} % Adds a non-clickable title to the TOC
+
+\section{Datasheet for Sensor XYZ}
+\label{anx:datasheet}
+This is the first attachment. Its label will correctly be "Anexo C" if you
+also have appendices, or "Anexo A" if you deleted the appendix block.
+
+\section{Technical Specifications}
+\label{anx:specs}
+This is the second attachment, labeled "Anexo D".
+
+\end{document}

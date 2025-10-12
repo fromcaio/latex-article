@@ -1,91 +1,57 @@
 %% ===================================================================================
-%% LaTeX Template for Academic Articles
-%% Version: 2.0
+%% LaTeX Template for Professional Reports
+%% Version: 2.1
 %%
-%% This template provides a clean, modern structure for academic articles
-%% with proper formatting, citations, and professional appearance.
+%% This template is designed for technical reports, project proposals,
+%% business documents, and other professional deliverables. It uses a clean,
+%% standard article configuration.
 %% ===================================================================================
 
 \documentclass[12pt, a4paper]{article}
 
 %% ===================================================================================
-%% PACKAGE IMPORTS
+%% PACKAGE IMPORTS (Original Configuration)
 %% ===================================================================================
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel} % Set to English as the primary language
 
-% -----------------------------------------------------------------------------------
-% -- Font, Encoding, and Language
-% -----------------------------------------------------------------------------------
-\usepackage[T1]{fontenc}          % Use 8-bit T1 fonts
-\usepackage[utf8]{inputenc}       % Allow utf-8 input
-\usepackage[english,brazil]{babel} % Last language is the main one
+\usepackage[left=3cm, right=2cm, top=3cm, bottom=2cm]{geometry}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{titling}
 
-% -----------------------------------------------------------------------------------
-% -- Layout and Spacing
-% -----------------------------------------------------------------------------------
-\usepackage[
-    left=3cm,
-    right=2cm,
-    top=3cm,
-    bottom=2cm
-]{geometry}                       % Set page margins
-\usepackage{setspace}             % For line spacing control
-\usepackage{fancyhdr}             % For headers and footers
-\usepackage{titling}              % For better title control
-
-% -----------------------------------------------------------------------------------
-% -- Page Numbering Configuration
-% -----------------------------------------------------------------------------------
 \pagestyle{fancy}
-\fancyhf{}                        % Clear all header and footer fields
-\fancyhead[R]{\thepage}           % Page number on the top right
-\renewcommand{\headrulewidth}{0pt} % Remove header line
-\setlength{\headheight}{14.5pt}   % Fix fancyhdr warning
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\headheight}{14.5pt}
 
-% Redefine plain page style to match fancy (fixes first page numbering)
 \fancypagestyle{plain}{%
     \fancyhf{}
     \fancyhead[R]{\thepage}
     \renewcommand{\headrulewidth}{0pt}
 }
 
-% Reduce space before title
 \setlength{\droptitle}{-60pt}
 
-% -----------------------------------------------------------------------------------
-% -- Author Block and Affiliations
-% -----------------------------------------------------------------------------------
-\usepackage{authblk}              % To handle multiple authors and affiliations
+\usepackage{authblk}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{amsmath}
+\usepackage[round,authoryear]{natbib}
+\usepackage{hyperref}
+\usepackage[page]{appendix}
+\usepackage{titlesec}
 
-% -----------------------------------------------------------------------------------
-% -- Graphics, Tables, and Code Listings
-% -----------------------------------------------------------------------------------
-\usepackage{graphicx}             % For including images
-\usepackage{booktabs}             % For professional-quality tables
-\usepackage{xcolor}               % For defining and using colors
-\usepackage{listings}             % For code listings
-
-% -----------------------------------------------------------------------------------
-% -- Mathematics and Bibliography
-% -----------------------------------------------------------------------------------
-\usepackage{amsmath}              % For advanced math typesetting
-\usepackage[round,authoryear]{natbib} % Citation management
-
-% -----------------------------------------------------------------------------------
-% -- Hyperlinks, Appendices, and Section Titles
-% -----------------------------------------------------------------------------------
-\usepackage{hyperref}             % For clickable links and PDF metadata
-\usepackage[page]{appendix}       % For proper appendix handling (removed 'toc' option)
-\usepackage{titlesec}             % For customizing section titles
 %% ===================================================================================
-%% CUSTOM COMMANDS AND CONFIGURATIONS
+%% CUSTOM COMMANDS AND CONFIGURATIONS (Original Configuration)
 %% ===================================================================================
-
-% -----------------------------------------------------------------------------------
-% -- PDF Hyperlinks and Metadata
-% -----------------------------------------------------------------------------------
 \hypersetup{
-    pdftitle={Your Article Title},
-    pdfauthor={Your Name},
+    pdftitle={Project Orion: Q3 2025 Performance Analysis Report},
+    pdfauthor={Jane Doe, Project Lead},
     colorlinks=true,
     linkcolor=blue!50!black,
     citecolor=green!50!black,
@@ -93,24 +59,19 @@
     bookmarksopen=true,
     bookmarksnumbered=true
 }
-% -----------------------------------------------------------------------------------
-% -- Section Title Formatting
-% -----------------------------------------------------------------------------------
-% Customize ALL section titles to be consistent and prevent awkward spacing.
+
 \titleformat{\section}[block]
-    {\normalfont\large\bfseries\raggedright} % Added \raggedright
-    {\thesection}                            % The section number (e.g., "A")
-    {1em}                                   % Space between number and title
+    {\normalfont\large\bfseries\raggedright}
+    {\thesection}
+    {1em}
     {}
 
-% Also format starred sections (like \section*{Apêndices}) to match.
 \titleformat{name=\section,numberless}[block]
-    {\normalfont\large\bfseries\raggedright} % Added \raggedright
+    {\normalfont\large\bfseries\raggedright}
     {}
     {0em}
     {}
-% -- Code Listing Style
-% -----------------------------------------------------------------------------------
+
 \lstset{
     numbers=left,
     numberstyle=\small\color{gray},
@@ -126,135 +87,77 @@
 }
 
 %% ===================================================================================
-%% ARTICLE METADATA
+%% DOCUMENT METADATA (New Content)
 %% ===================================================================================
-% [TODO: Fill in your article's information here]
-
-\title{A Clean and Modern Template for Academic Articles in LaTeX}
-\author[1]{Author One}
-% \author[2]{Author Two}
-\affil[1]{Department of Computer Science, Federal University of Somewhere}
-% \affil[2]{Department of Electrical Engineering, Federal University of Somewhere}
-\date{\today} % Or specify a date, e.g., \date{July 24, 2025}
+\title{Project Orion: Q3 2025 Performance Analysis Report}
+\author[1]{Jane Doe}
+\affil[1]{Project Lead, Technology Division}
+\date{Version 1.2 | October 12, 2025}
 
 %% ===================================================================================
 %% DOCUMENT START
 %% ===================================================================================
 \begin{document}
 
-\maketitle % Generates the title and author block
+\maketitle
 
 % -----------------------------------------------------------------------------------
-% -- ABSTRACTS AND KEYWORDS
+% -- EXECUTIVE SUMMARY
 % -----------------------------------------------------------------------------------
 \begin{abstract}
-    \noindent This is the primary abstract of your article. It should concisely summarize the work's objective, methodology, key findings, and main conclusions. A good abstract is a stand-alone summary of your paper, typically between 150-250 words.
-
-    \vspace{\baselineskip} % Adds a small vertical space
-    \noindent\textbf{Palavras-chave:} Artigo Acadêmico; LaTeX; Modelo; Produtividade.
-\end{abstract}
-
-% --- Optional: Abstract in a second language ---
-\begin{otherlanguage}{english}
-\begin{abstract}
-    \noindent This is the abstract in a secondary language (English). It should be a faithful translation of the primary abstract.
-
+    \noindent\textbf{Executive Summary:} This report details the performance of Project Orion for the third quarter of 2025. Key Performance Indicators (KPIs) show a 15\% increase in user engagement, exceeding the target of 10\%. All major development milestones were met on schedule, though the project is currently 5\% over budget due to unforeseen hardware costs. This document outlines the successes, analyzes the budget variance, and provides actionable recommendations for Q4, including a revised budget forecast and a plan to optimize resource allocation. The project remains on track for its final delivery date.
     \vspace{\baselineskip}
-    \noindent\textbf{Keywords:} Academic Article; LaTeX; Template; Productivity.
+    \noindent\textbf{Keywords:} Project Orion, Performance Report, KPI Analysis, Budget Variance, Q3 2025.
 \end{abstract}
-\end{otherlanguage}
 
 % -----------------------------------------------------------------------------------
-% -- TABLE OF CONTENTS (Optional)
+% -- MAIN BODY OF THE REPORT
 % -----------------------------------------------------------------------------------
-% \tableofcontents % Uncomment this if you need a table of contents (for longer articles)
-% \onehalfspacing % Example of changing line spacing after the abstracts/TOC
+\section{Introduction}
+The purpose of this document is to provide a comprehensive overview of Project Orion's status at the close of Q3 2025. This report is intended for all project stakeholders and will cover performance against established KPIs, a review of milestones, a summary of challenges encountered, and the strategic outlook for the final quarter. The project's goals were originally defined in the official charter (\citealp{project_charter}).
 
-% -----------------------------------------------------------------------------------
-% -- MAIN BODY OF THE ARTICLE
-% -----------------------------------------------------------------------------------
-\section{Introdução}
-This is the introduction. You should present the context of your work, state the problem you are addressing, and outline the objectives and structure of the paper. Use the citation commands to cite your references, for example, a study by \citet{knuth1984}.
-
-\section{Metodologia}
-Describe the methods, materials, and procedures used in your research. This section should be detailed enough for another researcher to replicate your work.
-
-\subsection{Coleta de Dados}
-Explain how the data was collected.
-
-\subsection{Análise}
-Explain the techniques used to analyze the data.
-
-\section{Resultados e Discussão}
-Present your findings clearly. Use figures and tables where appropriate (see Table~\ref{tab:example}). Discuss the significance of your results and compare them to existing literature, like the work of \citet{lamport1994}.
+\section{Key Performance Indicators (KPIs)}
+Performance in Q3 was measured against three primary KPIs: User Engagement, System Uptime, and Feature Adoption Rate. As shown in Table~\ref{tab:kpis}, two of the three targets were exceeded, indicating strong positive momentum.
 
 \begin{table}[h!]
     \centering
-    \caption{An example table using the booktabs package.}
-    \label{tab:example}
+    \caption{Q3 2025 KPI Performance.}
+    \label{tab:kpis}
     \begin{tabular}{lrr}
         \toprule
-        \textbf{Item} & \textbf{Value 1} & \textbf{Value 2} \\
+        \textbf{Metric} & \textbf{Q3 Target} & \textbf{Q3 Actual} \\
         \midrule
-        Data Point A & 10.5 & 102.3 \\
-        Data Point B & 8.2  & 95.8  \\
+        User Engagement Growth & 10\% & 15\% \\
+        System Uptime & 99.9\% & 99.95\% \\
+        Feature Adoption Rate & 85\% & 82\% \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-\section{Conclusão}
-Summarize your main findings and their implications. You can also mention the limitations of your study and suggest directions for future research.
+\section{Milestone Review}
+All three major milestones for Q3 were completed on or ahead of schedule. This includes the deployment of the beta user dashboard (Milestone 3.1) and the integration of the third-party analytics API (Milestone 3.2).
+
+\section{Recommendations and Next Steps}
+To ensure a successful project completion, the team recommends the following actions:
+\begin{itemize}
+    \item Approve the revised Q4 budget to account for hardware costs.
+    \item Prioritize development tasks related to improving the Feature Adoption Rate.
+\end{itemize}
 
 % -----------------------------------------------------------------------------------
 % -- POST-TEXTUAL ELEMENTS
 % -----------------------------------------------------------------------------------
-
-% --- Bibliography ---
 \bibliographystyle{plainnat}
 \bibliography{references}
 
-% The \appendix command switches from numbered sections (1, 2, 3) to lettered
-% sections (A, B, C) for all subsequent \section commands. It only needs to be
-% called once.
 \appendix
-\cleardoublepage
-
-% -----------------------------------------------------------------
-% -- Block 1: APÊNDICES (Optional)
-% -- If you have no appendices, DELETE this entire block.
-% -----------------------------------------------------------------
+% \cleardoublepage
 \phantomsection
-\section*{Apêndices}
-\addcontentsline{toc}{section}{Apêndices} % Adds a non-clickable title to the TOC
+\section*{Appendices}
+\addcontentsline{toc}{section}{Appendices}
 
-\section{Supplementary Data}
+\section{Raw KPI Data for Q3}
 \label{app:data}
-This is the first appendix. It will be labeled "Apêndice A".
-
-\section{Source Code Listing}
-\label{app:code}
-This is the second appendix, labeled "Apêndice B".
-
-% -----------------------------------------------------------------
-% -- Block 2: ANEXOS (ATTACHMENTS) (Optional)
-% -- If you have no attachments, DELETE this entire block.
-% -----------------------------------------------------------------
-% \cleardoublepage % Optional: start attachments on a new page for a clean break.
-\phantomsection
-
-% Change the name from "Apêndice" to "Anexo" for the sections that follow.
-\renewcommand{\appendixname}{Anexo}
-
-\section*{Anexos}
-\addcontentsline{toc}{section}{Anexos} % Adds a non-clickable title to the TOC
-
-\section{Datasheet for Sensor XYZ}
-\label{anx:datasheet}
-This is the first attachment. Its label will correctly be "Anexo C" if you
-also have appendices, or "Anexo A" if you deleted the appendix block.
-
-\section{Technical Specifications}
-\label{anx:specs}
-This is the second attachment, labeled "Anexo D".
+This appendix contains the detailed, week-by-week data used to calculate the KPI results presented in Section 2.
 
 \end{document}
